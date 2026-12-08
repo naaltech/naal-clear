@@ -1,0 +1,77 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import Icon from "@/components/Icon.astro"
+import SocialIcon from "@/components/SocialIcon.astro"
+import PartnerCard from "@/components/PartnerCard.astro"
+import Button from "@/components/ui/Button.astro"
+import { partnerPath, routes, useTranslations, type Language } from "@/lib/i18n"
+import { partners, type Partner } from "@/lib/site"
+
+interface Props {
+  lang: Language
+  partner: Partner
+}
+
+const { lang, partner } = Astro.props
+const t = useTranslations(lang).partner
+const others = partners.filter((item) => item !== partner)
+const paths = {
+  tr: partnerPath("tr", partner.slug.tr),
+  en: partnerPath("en", partner.slug.en),
+}
+const description = t.description.replace("{country}", partner.country[lang]).replace("{school}", partner.school)
+const host = new URL(partner.website).host + new URL(partner.website).pathname.replace(/\/$/, "")
+---
+
+<Layout lang={lang} paths={paths} title={partner.school} description={description}>
+  <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="mx-auto mb-8 flex h-36 items-center justify-center rounded-xl border bg-white p-6 shadow-sm w-fit min-w-48">
+        <img src={partner.logo} alt={`${partner.school} logo`} class="max-h-24 max-w-xs object-contain" />
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4">{partner.school}</h1>
+      <p class="text-lg text-gray-600 mb-6">
+        <span aria-hidden="true">{partner.flag}</span>{" "}
+        {partner.city[lang]}
+      </p>
+      <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">{partner.description[lang]}</p>
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center max-w-md sm:max-w-none mx-auto">
+        <Button href={partner.website} target="_blank" rel="noopener noreferrer" size="lg" class="w-full sm:w-auto px-8">
+          {t.website}
+          <Icon name="arrow-top-right-on-square" />
+        </Button>
+        <Button href={routes.project[lang]} variant="outline" size="lg" class="border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent w-full sm:w-auto px-8">
+          {t.back}
+        </Button>
+      </div>
+      <p class="mt-4 text-sm text-muted-foreground">{host}</p>
+      {partner.socials.length > 0 && (
+        <div class="mt-8">
+          <p class="text-sm font-semibold text-gray-900 mb-3">{t.socials}</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            {partner.socials.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
+              >
+                <SocialIcon type={social.type} class="h-4 w-4" />
+                {social.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="py-16 bg-white border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">{t.others}</h2>
+      <div class="grid sm:grid-cols-3 gap-6">
+        {others.map((item) => <PartnerCard lang={lang} partner={item} />)}
+      </div>
+    </div>
+  </section>
+</Layout>

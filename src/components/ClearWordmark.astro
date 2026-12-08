@@ -1,0 +1,23 @@
+---
+import { cn } from "@/lib/utils"
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+
+const letters = [
+  { char: "C", color: "text-clear-c" },
+  { char: "L", color: "text-clear-l" },
+  { char: "E", color: "text-clear-e" },
+  { char: "A", color: "text-clear-a" },
+  { char: "R", color: "text-clear-r" },
+]
+---
+
+<span class={cn("inline-block tracking-tight", className)} aria-label="C.L.E.A.R.">
+  {letters.map((letter) => (
+    <span aria-hidden="true"><span class={letter.color}>{letter.char}</span><span class="text-gray-900">.</span></span>
+  ))}
+</span>

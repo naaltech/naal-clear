@@ -1,0 +1,38 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import { routes, useTranslations, type Language } from "@/lib/i18n"
+
+interface Props {
+  lang: Language
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang).gallery
+---
+
+<Layout lang={lang} paths={routes.gallery} title={t.title} description={t.description}>
+  <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">{t.title}</h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {t.photos.map((photo) => (
+          <figure class="overflow-hidden rounded-xl border bg-card shadow-sm">
+            <a href={photo.src} target="_blank" class="block aspect-square bg-white">
+              <img loading="lazy" src={photo.src} alt={photo.alt} class="h-full w-full object-cover transition-opacity hover:opacity-90" />
+            </a>
+            <figcaption class="px-4 py-3 text-sm text-gray-600">{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="mt-10 text-center text-sm text-gray-600">
+        {t.moreBefore}{" "}<a href="https://www.instagram.com/p/DePIe1MALAp/" target="_blank" rel="noopener noreferrer" class="underline hover:text-gray-900">{t.moreLink}</a>{t.moreAfter === "." ? "." : ` ${t.moreAfter}`}
+      </p>
+    </div>
+  </section>
+</Layout>

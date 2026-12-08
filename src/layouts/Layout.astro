@@ -1,0 +1,74 @@
+---
+import "@fontsource-variable/geist"
+import "@fontsource-variable/geist-mono"
+import "@/styles/global.css"
+import Footer from "@/components/Footer.astro"
+import Header from "@/components/Header.astro"
+import { languages, useTranslations, type Language } from "@/lib/i18n"
+import { siteName } from "@/lib/site"
+
+interface Props {
+  lang: Language
+  // Bu sayfanın iki dildeki adresi (dil değiştirici ve hreflang için)
+  paths: Record<Language, string>
+  title?: string
+  description?: string
+}
+
+const { lang, paths, title, description } = Astro.props
+const t = useTranslations(lang)
+
+const pageTitle = title ? `${title} | ${siteName}` : siteName
+const metaDescription = description ?? t.meta.description
+const ogTitle = title ? pageTitle : "C.L.E.A.R. | Critical Literacy and Ethical Awareness in Responsible Media"
+const canonical = new URL(paths[lang], Astro.site)
+const ogImage = new URL("/og.jpg", Astro.site)
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="keywords" content={t.meta.keywords.join(", ")} />
+    <meta name="author" content="Nevzat Ayaz Anadolu Lisesi" />
+    <meta name="publisher" content="Nevzat Ayaz Anadolu Lisesi" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    {languages.map((language) => (
+      <link rel="alternate" hreflang={language} href={new URL(paths[language], Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.tr, Astro.site)} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t.meta.locale} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description ?? t.meta.ogDescription} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description ?? t.meta.ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    {lang === "tr" && (
+      <script is:inline define:vars={{ enPath: paths.en }}>
+        // İlk ziyaret Türkçe açılır; daha önce İngilizce seçildiyse içerik çizilmeden İngilizce sayfaya geç
+        try {
+          if (localStorage.getItem("language") === "en") location.replace(enPath + location.hash)
+        } catch {}
+      </script>
+    )}
+  </head>
+  <body>
+    <div class="min-h-screen bg-white">
+      <Header lang={lang} paths={paths} />
+      <slot />
+      <Footer lang={lang} />
+    </div>
+  </body>
+</html>

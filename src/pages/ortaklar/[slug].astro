@@ -1,0 +1,16 @@
+---
+import PartnerPage from "@/components/pages/PartnerPage.astro"
+import { partners, type Partner } from "@/lib/site"
+
+export function getStaticPaths() {
+  return partners.map((partner) => ({ params: { slug: partner.slug.tr }, props: { partner } }))
+}
+
+interface Props {
+  partner: Partner
+}
+
+const { partner } = Astro.props
+---
+
+<PartnerPage lang="tr" partner={partner} />
