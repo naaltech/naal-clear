@@ -6,15 +6,10 @@ import PartnerCard from "@/components/PartnerCard.astro"
 import Card from "@/components/ui/Card.astro"
 import CardHeader from "@/components/ui/CardHeader.astro"
 import CardDescription from "@/components/ui/CardDescription.astro"
-import { routes, useTranslations, type Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
 import { partners } from "@/lib/site"
 
-interface Props {
-  lang: Language
-}
-
-const { lang } = Astro.props
-const t = useTranslations(lang).project
+const t = content.project
 
 const letters = [
   { letter: "C", word: "Critical", color: "text-clear-c" },
@@ -25,7 +20,7 @@ const letters = [
 ]
 ---
 
-<Layout lang={lang} paths={routes.project} title={t.title} description={t.description}>
+<Layout title={t.title} description={t.description}>
   <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6"><ClearWordmark /></h1>
@@ -56,11 +51,10 @@ const letters = [
         <p class="text-gray-600 max-w-2xl mx-auto">{t.nameLead}</p>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
-        {letters.map((item, index) => (
+        {letters.map((item) => (
           <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-center">
             <p class={`text-5xl font-bold ${item.color}`}>{item.letter}</p>
             <p class="mt-3 font-semibold text-gray-900">{item.word}</p>
-            {lang === "tr" && <p class="text-sm text-gray-600">{t.letters[index]}</p>}
           </div>
         ))}
       </div>
@@ -91,7 +85,7 @@ const letters = [
         <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.partnersTitle}</h2>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {partners.map((partner) => <PartnerCard lang={lang} partner={partner} />)}
+        {partners.map((partner) => <PartnerCard partner={partner} />)}
       </div>
     </div>
   </section>

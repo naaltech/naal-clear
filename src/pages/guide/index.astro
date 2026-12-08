@@ -6,19 +6,12 @@ import CardHeader from "@/components/ui/CardHeader.astro"
 import CardTitle from "@/components/ui/CardTitle.astro"
 import CardContent from "@/components/ui/CardContent.astro"
 import CardDescription from "@/components/ui/CardDescription.astro"
-import { routes, useTranslations, type Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
 
-interface Props {
-  lang: Language
-}
-
-const { lang } = Astro.props
-const t = useTranslations(lang).guide
-// Posterdeki İngilizce adımlar; Türkçe sayfada başlığın yanında gösterilir
-const englishSteps = ["Source", "Evidence", "Context", "Purpose", "Responsible Sharing"]
+const t = content.guide
 ---
 
-<Layout lang={lang} paths={routes.guide} title={t.title} description={t.description}>
+<Layout title={t.title} description={t.description}>
   <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
@@ -42,7 +35,6 @@ const englishSteps = ["Source", "Evidence", "Context", "Purpose", "Responsible S
                 <div>
                   <CardTitle class="text-lg text-gray-900">
                     {step.title}
-                    {lang === "tr" && <>{" "}<span class="text-sm font-normal text-muted-foreground">/ {englishSteps[index]}</span></>}
                   </CardTitle>
                   <p class="mt-1 font-medium text-primary">{step.question}</p>
                 </div>

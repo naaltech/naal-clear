@@ -1,16 +1,11 @@
 ---
 import Layout from "@/layouts/Layout.astro"
-import { routes, useTranslations, type Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
 
-interface Props {
-  lang: Language
-}
-
-const { lang } = Astro.props
-const t = useTranslations(lang).gallery
+const t = content.gallery
 ---
 
-<Layout lang={lang} paths={routes.gallery} title={t.title} description={t.description}>
+<Layout title={t.title} description={t.description}>
   <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">{t.title}</h1>

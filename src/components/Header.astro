@@ -1,24 +1,11 @@
 ---
 import Icon from "@/components/Icon.astro"
-import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
 import { cn } from "@/lib/utils"
-import { routes, useTranslations, type Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
+import { navigation, routes } from "@/lib/site"
 
-interface Props {
-  lang: Language
-  paths: Record<Language, string>
-}
-
-const { lang, paths } = Astro.props
-const t = useTranslations(lang)
-const home = routes.home[lang]
-
-const navigation = [
-  { name: t.nav.home, href: routes.home[lang] },
-  { name: t.nav.project, href: routes.project[lang] },
-  { name: t.nav.guide, href: routes.guide[lang] },
-  { name: t.nav.gallery, href: routes.gallery[lang] },
-]
+const t = content
+const home = routes.home
 
 const { pathname } = Astro.url
 
@@ -56,12 +43,10 @@ function isCurrent(href: string) {
             {item.name}
           </a>
         ))}
-        <LanguageSwitcher lang={lang} paths={paths} />
       </div>
 
       {/* Mobile menu button */}
-      <div class="md:hidden flex items-center gap-2">
-        <LanguageSwitcher lang={lang} paths={paths} />
+      <div class="md:hidden flex items-center">
         <button
           type="button"
           id="mobile-menu-button"
@@ -98,14 +83,6 @@ function isCurrent(href: string) {
 </nav>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-language]").forEach((link) => {
-    link.addEventListener("click", () => {
-      try {
-        localStorage.setItem("language", link.dataset.language!)
-      } catch {}
-    })
-  })
-
   const button = document.getElementById("mobile-menu-button")
   const menu = document.getElementById("mobile-menu")
 

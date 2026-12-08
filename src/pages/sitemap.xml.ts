@@ -1,16 +1,12 @@
 import type { APIRoute } from "astro"
-import { languages, partnerPath, routes } from "@/lib/i18n"
-import { partners } from "@/lib/site"
-
-const priorities = { home: 1, project: 0.9, guide: 0.8, gallery: 0.7 }
+import { partnerPath, partners, routes } from "@/lib/site"
 
 const pages = [
-  ...Object.entries(routes).flatMap(([key, paths]) =>
-    languages.map((lang) => ({ path: paths[lang], changeFrequency: "monthly", priority: priorities[key as keyof typeof priorities] }))
-  ),
-  ...partners.flatMap((partner) =>
-    languages.map((lang) => ({ path: partnerPath(lang, partner.slug[lang]), changeFrequency: "monthly", priority: 0.6 }))
-  ),
+  { path: routes.home, changeFrequency: "weekly", priority: 1 },
+  { path: routes.project, changeFrequency: "monthly", priority: 0.9 },
+  { path: routes.guide, changeFrequency: "monthly", priority: 0.8 },
+  { path: routes.gallery, changeFrequency: "weekly", priority: 0.7 },
+  ...partners.map((partner) => ({ path: partnerPath(partner.slug), changeFrequency: "monthly", priority: 0.6 })),
 ]
 
 export const GET: APIRoute = ({ site }) => {

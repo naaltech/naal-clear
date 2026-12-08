@@ -1,20 +1,19 @@
 ---
 import Icon from "@/components/Icon.astro"
-import { partnerPath, useTranslations, type Language } from "@/lib/i18n"
-import type { Partner } from "@/lib/site"
+import { content } from "@/lib/content"
+import { partnerPath, type Partner } from "@/lib/site"
 
 interface Props {
-  lang: Language
   partner: Partner
   showCta?: boolean
 }
 
-const { lang, partner, showCta = false } = Astro.props
-const t = useTranslations(lang)
+const { partner, showCta = false } = Astro.props
+const t = content
 ---
 
 <a
-  href={partnerPath(lang, partner.slug[lang])}
+  href={partnerPath(partner.slug)}
   class="group flex flex-col items-center bg-white p-6 rounded-xl shadow-sm border border-gray-200 text-center transition-colors hover:border-gray-300 hover:bg-gray-50"
 >
   <div class="flex h-24 w-full items-center justify-center mb-4">
@@ -23,7 +22,7 @@ const t = useTranslations(lang)
   <p class="font-semibold text-gray-900">{partner.school}</p>
   <p class="text-sm text-gray-600 mt-1">
     <span aria-hidden="true">{partner.flag}</span>{" "}
-    {partner.city[lang]}
+    {partner.city}
   </p>
   {showCta && (
     <p class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">

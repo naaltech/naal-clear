@@ -8,7 +8,6 @@ Website of **C.L.E.A.R. (Critical Literacy and Ethical Awareness in Responsible 
 - **Media Guide**: Five-step media literacy guide and key concepts
 - **Gallery**: Photos from project activities
 - **Partner Schools**: A page for each partner school with logo, website and social media links
-- **Bilingual**: Turkish (`/`) and English (`/en/`), the chosen language is remembered
 - **SEO Optimization**: Metadata, sitemap, and robots.txt
 
 ## 🛠️ Technologies
@@ -32,7 +31,7 @@ npm run dev
 ```
 ├── public/                # Static assets and images
 └── src/
-    ├── pages/             # Routes (TR at /, EN at /en/)
+    ├── pages/             # Routes (home, project, guide, gallery, partners)
     ├── layouts/           # Site layout
     ├── components/        # Astro components
     ├── lib/               # Data, translations and i18n helpers

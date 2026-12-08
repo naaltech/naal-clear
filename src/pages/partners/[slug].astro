@@ -4,26 +4,25 @@ import Icon from "@/components/Icon.astro"
 import SocialIcon from "@/components/SocialIcon.astro"
 import PartnerCard from "@/components/PartnerCard.astro"
 import Button from "@/components/ui/Button.astro"
-import { partnerPath, routes, useTranslations, type Language } from "@/lib/i18n"
-import { partners, type Partner } from "@/lib/site"
+import { content } from "@/lib/content"
+import { partners, routes, type Partner } from "@/lib/site"
+
+export function getStaticPaths() {
+  return partners.map((partner) => ({ params: { slug: partner.slug }, props: { partner } }))
+}
 
 interface Props {
-  lang: Language
   partner: Partner
 }
 
-const { lang, partner } = Astro.props
-const t = useTranslations(lang).partner
+const { partner } = Astro.props
+const t = content.partner
 const others = partners.filter((item) => item !== partner)
-const paths = {
-  tr: partnerPath("tr", partner.slug.tr),
-  en: partnerPath("en", partner.slug.en),
-}
-const description = t.description.replace("{country}", partner.country[lang]).replace("{school}", partner.school)
+const description = t.description.replace("{country}", partner.country).replace("{school}", partner.school)
 const host = new URL(partner.website).host + new URL(partner.website).pathname.replace(/\/$/, "")
 ---
 
-<Layout lang={lang} paths={paths} title={partner.school} description={description}>
+<Layout title={partner.school} description={description}>
   <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="mx-auto mb-8 flex h-36 items-center justify-center rounded-xl border bg-white p-6 shadow-sm w-fit min-w-48">
@@ -32,15 +31,15 @@ const host = new URL(partner.website).host + new URL(partner.website).pathname.r
       <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4">{partner.school}</h1>
       <p class="text-lg text-gray-600 mb-6">
         <span aria-hidden="true">{partner.flag}</span>{" "}
-        {partner.city[lang]}
+        {partner.city}
       </p>
-      <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">{partner.description[lang]}</p>
+      <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">{partner.description}</p>
       <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center max-w-md sm:max-w-none mx-auto">
         <Button href={partner.website} target="_blank" rel="noopener noreferrer" size="lg" class="w-full sm:w-auto px-8">
           {t.website}
           <Icon name="arrow-top-right-on-square" />
         </Button>
-        <Button href={routes.project[lang]} variant="outline" size="lg" class="border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent w-full sm:w-auto px-8">
+        <Button href={routes.project} variant="outline" size="lg" class="border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent w-full sm:w-auto px-8">
           {t.back}
         </Button>
       </div>
@@ -70,7 +69,7 @@ const host = new URL(partner.website).host + new URL(partner.website).pathname.r
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">{t.others}</h2>
       <div class="grid sm:grid-cols-3 gap-6">
-        {others.map((item) => <PartnerCard lang={lang} partner={item} />)}
+        {others.map((item) => <PartnerCard partner={item} />)}
       </div>
     </div>
   </section>

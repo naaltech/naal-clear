@@ -1,19 +1,8 @@
 ---
-import { routes, useTranslations, type Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
+import { navigation } from "@/lib/site"
 
-interface Props {
-  lang: Language
-}
-
-const { lang } = Astro.props
-const t = useTranslations(lang)
-
-const navigation = [
-  { name: t.nav.home, href: routes.home[lang] },
-  { name: t.nav.project, href: routes.project[lang] },
-  { name: t.nav.guide, href: routes.guide[lang] },
-  { name: t.nav.gallery, href: routes.gallery[lang] },
-]
+const t = content
 
 const [developedBefore, developedAfter] = t.footer.developedBy.split("{naaltech}")
 ---
