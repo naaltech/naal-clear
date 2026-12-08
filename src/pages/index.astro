@@ -10,6 +10,7 @@ import CardTitle from "@/components/ui/CardTitle.astro"
 import CardDescription from "@/components/ui/CardDescription.astro"
 import AccordionItem from "@/components/ui/AccordionItem.astro"
 import PartnerCard from "@/components/PartnerCard.astro"
+import EuEmblem from "@/components/EuEmblem.astro"
 import { content } from "@/lib/content"
 import { partners, routes, surveyUrl } from "@/lib/site"
 
@@ -37,6 +38,9 @@ const t = content.home
               >
                 {t.ctaGuide}
               </Button>
+          </div>
+          <div class="mt-12 flex justify-center">
+            <EuEmblem class="h-16" />
           </div>
         </div>
       </section>
