@@ -2,6 +2,8 @@
 import { content } from "@/lib/content"
 import { navigation } from "@/lib/site"
 
+import EuEmblem from "@/components/EuEmblem.astro"
+
 const t = content
 
 const [developedBefore, developedAfter] = t.footer.developedBy.split("{naaltech}")
@@ -50,7 +52,10 @@ const [developedBefore, developedAfter] = t.footer.developedBy.split("{naaltech}
           Open Source: <a href="https://github.com/naaltech/naal-clear" target="_blank" rel="noopener noreferrer" class="hover:text-gray-600 underline">GitHub</a>
         </p>
       </div>
-      <p class="text-xs text-gray-400 max-w-3xl mx-auto">{t.footer.disclaimer}</p>
+      <div class="flex flex-col md:flex-row items-center justify-center gap-4 max-w-4xl mx-auto">
+        <EuEmblem />
+        <p class="text-xs text-gray-500 md:text-left">{t.footer.disclaimer}</p>
+      </div>
     </div>
   </div>
 </footer>
