@@ -41,10 +41,12 @@ export const partners: Partner[] = [
     country: "Finland",
     school: "Jussinpekan koulu",
     logo: "/images/okullar/jussinpekan-koulu.webp",
-    city: "Sievi, Finland",
+    city: "Sievi, North Ostrobothnia, Finland",
     website: "https://peda.net/sievi/jussinpekan-koulu",
-    socials: [],
-    description: "A lower secondary school (yläkoulu) for grades 7–9 in the municipality of Sievi, Finland.",
+    socials: [
+      { type: "instagram", url: "https://www.instagram.com/jussinpekkasievi/", label: "@jussinpekkasievi" },
+    ],
+    description: "An upper primary school for grades 7–9 (age 13–16) in the municipality of Sievi, North Ostrobothnia, Finland.",
   },
   {
     slug: "spain",

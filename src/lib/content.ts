@@ -17,7 +17,7 @@ export const content = {
     contact: "Contact",
     developedBy: "This website was developed by {naaltech}.",
     disclaimer:
-      "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.",
+      "Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.",
     address: ["Nevzat Ayaz Anatolian High School", "İnkılap Mah. Yelkenciler Sok. No: 1", "Ümraniye, Istanbul, Türkiye"],
   },
   home: {
