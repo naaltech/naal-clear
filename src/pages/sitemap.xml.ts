@@ -5,6 +5,7 @@ const pages = [
   { path: routes.home, changeFrequency: "weekly", priority: 1 },
   { path: routes.project, changeFrequency: "monthly", priority: 0.9 },
   { path: routes.guide, changeFrequency: "monthly", priority: 0.8 },
+  { path: routes.quiz, changeFrequency: "monthly", priority: 0.7 },
   { path: routes.gallery, changeFrequency: "weekly", priority: 0.7 },
   ...partners.map((partner) => ({ path: partnerPath(partner.slug), changeFrequency: "monthly", priority: 0.6 })),
 ]

@@ -80,6 +80,7 @@ export const routes = {
   home: "/",
   project: "/project/",
   guide: "/guide/",
+  quiz: "/games/clear-or-not/",
   gallery: "/gallery/",
 }
 
@@ -87,6 +88,7 @@ export const navigation = [
   { name: "Home", href: routes.home },
   { name: "Project", href: routes.project },
   { name: "Media Guide", href: routes.guide },
+  { name: "Quiz", href: routes.quiz },
   { name: "Gallery", href: routes.gallery },
 ]
 

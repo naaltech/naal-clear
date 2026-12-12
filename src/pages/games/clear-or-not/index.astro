@@ -1,0 +1,227 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import Icon from "@/components/Icon.astro"
+import Button from "@/components/ui/Button.astro"
+import Card from "@/components/ui/Card.astro"
+import CardContent from "@/components/ui/CardContent.astro"
+import { content } from "@/lib/content"
+import { routes } from "@/lib/site"
+
+const t = content.quiz
+const data = {
+  questions: t.questions,
+  text: {
+    fact: t.fact,
+    lie: t.lie,
+    next: t.next,
+    seeResults: t.seeResults,
+    correct: t.correct,
+    wrong: t.wrong,
+    answerIs: t.answerIs,
+    guideStep: t.guideStep,
+    questionOf: t.questionOf,
+    scoreTitle: t.scoreTitle,
+    scoreMessages: t.scoreMessages,
+    weakestStep: t.weakestStep,
+    perfect: t.perfect,
+  },
+}
+---
+
+<Layout title={t.title} description={t.description}>
+  <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+        {t.title}
+        <span class="block text-gray-600 text-2xl md:text-4xl mt-3">{t.subtitle}</span>
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="pb-20 bg-white">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Card>
+        <CardContent class="py-2">
+          {/* Başlangıç */}
+          <div id="quiz-intro" class="text-center py-6">
+            <Icon name="question-mark-circle" class="h-12 w-12 text-gray-600 mx-auto mb-6" />
+            <Button id="quiz-start" size="lg" class="w-full sm:w-auto px-8">
+              {t.start}
+              <Icon name="arrow-right" />
+            </Button>
+          </div>
+
+          {/* Soru */}
+          <div id="quiz-question" hidden>
+            <div class="flex items-center justify-between gap-4 mb-2 text-sm text-muted-foreground">
+              <span id="quiz-progress-label"></span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-gray-100 mb-8">
+              <div id="quiz-progress-bar" class="h-1.5 rounded-full bg-primary transition-all" style="width: 0%"></div>
+            </div>
+            <div id="quiz-emoji" class="text-5xl text-center mb-4" aria-hidden="true"></div>
+            <p id="quiz-claim" class="text-xl md:text-2xl font-semibold text-gray-900 text-center mb-8"></p>
+
+            <div id="quiz-answers" class="grid grid-cols-2 gap-3">
+              <Button data-answer="fact" variant="outline" size="lg" class="h-14 text-base disabled:opacity-100">
+                <Icon name="check-circle" class="size-5" />
+                {t.fact}
+              </Button>
+              <Button data-answer="lie" variant="outline" size="lg" class="h-14 text-base disabled:opacity-100">
+                <Icon name="x-circle" class="size-5" />
+                {t.lie}
+              </Button>
+            </div>
+
+            <div id="quiz-feedback" class="mt-6 rounded-lg border p-5" hidden>
+              <p id="quiz-feedback-title" class="text-lg font-semibold mb-1"></p>
+              <p id="quiz-feedback-answer" class="text-sm text-gray-600 mb-3"></p>
+              <p id="quiz-feedback-text" class="text-gray-700 mb-4"></p>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span id="quiz-feedback-step" class="rounded-md border bg-gray-50 px-3 py-1 text-sm font-medium text-gray-900"></span>
+                <Button id="quiz-next">
+                  <span id="quiz-next-label"></span>
+                  <Icon name="arrow-right" />
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Sonuç */}
+          <div id="quiz-result" class="text-center py-6" hidden>
+            <Icon name="trophy" class="h-12 w-12 text-gray-600 mx-auto mb-6" />
+            <h2 id="quiz-score" class="text-3xl font-bold text-gray-900 mb-3"></h2>
+            <p id="quiz-message" class="text-lg text-gray-600 mb-2"></p>
+            <p id="quiz-weakest" class="text-gray-600 mb-8"></p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+              <Button id="quiz-restart" size="lg" class="px-8">
+                <Icon name="arrow-path" />
+                {t.playAgain}
+              </Button>
+              <Button href={routes.guide} variant="outline" size="lg" class="px-8">
+                {t.readGuide}
+                <Icon name="arrow-right" />
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+      <p class="mt-6 text-center text-sm text-muted-foreground">{t.note}</p>
+    </div>
+  </section>
+
+  <script id="quiz-data" type="application/json" set:html={JSON.stringify(data)} />
+</Layout>
+
+<script>
+  type Answer = "fact" | "lie"
+  interface Question {
+    emoji: string
+    claim: string
+    answer: Answer
+    explanation: string
+    step: string
+  }
+  interface QuizData {
+    questions: Question[]
+    text: Record<string, string> & { scoreMessages: { min: number; text: string }[] }
+  }
+
+  const data: QuizData = JSON.parse(document.getElementById("quiz-data")?.textContent ?? "{}")
+  const t = data.text
+  const $ = (id: string) => document.getElementById(id) as HTMLElement
+
+  const intro = $("quiz-intro")
+  const questionView = $("quiz-question")
+  const result = $("quiz-result")
+  const feedback = $("quiz-feedback")
+  const answerButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-answer]"))
+
+  let order: Question[] = []
+  let index = 0
+  let score = 0
+  let missedSteps: Record<string, number> = {}
+
+  function shuffle<T>(items: T[]) {
+    const copy = [...items]
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[copy[i], copy[j]] = [copy[j], copy[i]]
+    }
+    return copy
+  }
+
+  function fill(template: string, values: Record<string, string | number>) {
+    return template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""))
+  }
+
+  function start() {
+    order = shuffle(data.questions)
+    index = 0
+    score = 0
+    missedSteps = {}
+    intro.hidden = true
+    result.hidden = true
+    questionView.hidden = false
+    show()
+  }
+
+  function show() {
+    const q = order[index]
+    $("quiz-progress-label").textContent = fill(t.questionOf, { n: index + 1, total: order.length })
+    $("quiz-progress-bar").style.width = `${(index / order.length) * 100}%`
+    $("quiz-emoji").textContent = q.emoji
+    $("quiz-claim").textContent = q.claim
+    feedback.hidden = true
+    for (const button of answerButtons) {
+      button.disabled = false
+      button.classList.remove("ring-2", "ring-green-600", "ring-red-600", "bg-green-50", "bg-red-50")
+    }
+  }
+
+  function answer(choice: Answer) {
+    const q = order[index]
+    const isCorrect = choice === q.answer
+    if (isCorrect) score++
+    else missedSteps[q.step] = (missedSteps[q.step] ?? 0) + 1
+
+    for (const button of answerButtons) {
+      button.disabled = true
+      if (button.dataset.answer === q.answer) button.classList.add("ring-2", "ring-green-600", "bg-green-50")
+      else if (button.dataset.answer === choice) button.classList.add("ring-2", "ring-red-600", "bg-red-50")
+    }
+
+    const title = $("quiz-feedback-title")
+    title.textContent = isCorrect ? t.correct : t.wrong
+    title.className = `text-lg font-semibold mb-1 ${isCorrect ? "text-green-700" : "text-red-700"}`
+    $("quiz-feedback-answer").textContent = `${t.answerIs}: ${q.answer === "fact" ? t.fact : t.lie}`
+    $("quiz-feedback-text").textContent = q.explanation
+    $("quiz-feedback-step").textContent = `${t.guideStep}: ${q.step}`
+    $("quiz-next-label").textContent = index === order.length - 1 ? t.seeResults : t.next
+    feedback.hidden = false
+    $("quiz-next").focus()
+  }
+
+  function next() {
+    index++
+    if (index < order.length) show()
+    else finish()
+  }
+
+  function finish() {
+    questionView.hidden = true
+    result.hidden = false
+    $("quiz-score").textContent = fill(t.scoreTitle, { score, total: order.length })
+    $("quiz-message").textContent = t.scoreMessages.find((m) => score >= m.min)?.text ?? ""
+    const weakest = Object.entries(missedSteps).sort((a, b) => b[1] - a[1])[0]
+    $("quiz-weakest").textContent = weakest ? fill(t.weakestStep, { step: weakest[0] }) : t.perfect
+  }
+
+  $("quiz-start").addEventListener("click", start)
+  $("quiz-restart").addEventListener("click", start)
+  $("quiz-next").addEventListener("click", next)
+  for (const button of answerButtons) {
+    button.addEventListener("click", () => answer(button.dataset.answer as Answer))
+  }
+</script>
