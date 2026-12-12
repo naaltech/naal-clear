@@ -156,8 +156,29 @@ const data = {
     return template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""))
   }
 
+  // Her turda havuzdan 12 soru: her rehber adımından en az ikisi, kalanı rastgele
+  const ROUND_SIZE = 12
+  const PER_STEP = 2
+
+  function pickRound() {
+    const pool = shuffle(data.questions)
+    const picked: Question[] = []
+    const perStep: Record<string, number> = {}
+    for (const q of pool) {
+      if ((perStep[q.step] ?? 0) < PER_STEP) {
+        picked.push(q)
+        perStep[q.step] = (perStep[q.step] ?? 0) + 1
+      }
+    }
+    for (const q of pool) {
+      if (picked.length >= ROUND_SIZE) break
+      if (!picked.includes(q)) picked.push(q)
+    }
+    return shuffle(picked.slice(0, ROUND_SIZE))
+  }
+
   function start() {
-    order = shuffle(data.questions)
+    order = pickRound()
     index = 0
     score = 0
     missedSteps = {}
