@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 import Icon from "@/components/Icon.astro"
+import PartnerFlag from "@/components/PartnerFlag.astro"
 import SocialIcon from "@/components/SocialIcon.astro"
 import PartnerCard from "@/components/PartnerCard.astro"
 import Button from "@/components/ui/Button.astro"
@@ -22,7 +23,7 @@ const description = t.description.replace("{country}", partner.country).replace(
 const host = new URL(partner.website).host + new URL(partner.website).pathname.replace(/\/$/, "")
 ---
 
-<Layout title={partner.school} description={description} scene="project">
+<Layout title={partner.school} description={description} scene={partner.slug}>
   <section class="py-20 bg-transparent">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="mx-auto mb-8 flex h-36 items-center justify-center rounded-xl border bg-white p-6 shadow-sm w-fit min-w-48">
@@ -30,7 +31,7 @@ const host = new URL(partner.website).host + new URL(partner.website).pathname.r
       </div>
       <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4">{partner.school}</h1>
       <p class="text-lg text-gray-600 mb-6">
-        <span aria-hidden="true">{partner.flag}</span>{" "}
+        <PartnerFlag partner={partner} />{" "}
         {partner.city}
       </p>
       <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">{partner.description}</p>

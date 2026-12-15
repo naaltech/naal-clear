@@ -9,8 +9,10 @@ export interface SocialLink {
   label: string
 }
 
+export type PartnerSlug = "turkiye" | "finland" | "spain" | "denmark"
+
 export interface Partner {
-  slug: string
+  slug: PartnerSlug
   flag: string
   country: string
   school: string

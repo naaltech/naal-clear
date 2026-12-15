@@ -9,7 +9,7 @@ const { scene = "home" } = Astro.props
 const info = scenes[scene]
 ---
 
-<div class="clear-backdrop" data-scene={scene} data-motion="on">
+<div class="clear-backdrop" data-scene={scene} data-motion="on" style={`--backdrop-color: ${info.bg}`}>
   <canvas aria-hidden="true"></canvas>
   <button
     type="button"
@@ -22,17 +22,17 @@ const info = scenes[scene]
 </div>
 
 <style>
-  .clear-backdrop {
+  .clear-backdrop { display: contents; }
+
+  .clear-backdrop canvas {
     position: fixed;
     inset: 0;
     z-index: 0;
-    pointer-events: none;
-  }
-
-  .clear-backdrop canvas {
     display: block;
     width: 100%;
     height: 100%;
+    background-color: var(--backdrop-color);
+    pointer-events: none;
   }
 
   .clear-backdrop-toggle {

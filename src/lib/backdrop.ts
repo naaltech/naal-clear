@@ -1,4 +1,6 @@
-export type SceneName = "home" | "guide" | "project" | "games" | "word" | "gallery" | "notfound"
+import type { PartnerSlug } from "@/lib/site"
+
+export type SceneName = PartnerSlug | "home" | "guide" | "project" | "games" | "word" | "gallery" | "notfound"
 
 interface ScenePalette {
   bg: string
@@ -30,6 +32,34 @@ export const scenes: Record<SceneName, ScenePalette> = {
     accent: "#7c3aed",
     hint: "Move across the network to connect partner nodes.",
   },
+  turkiye: {
+    bg: "#f7fbff",
+    primary: "#1576ac",
+    secondary: "#c1444b",
+    accent: "#285987",
+    hint: "Move across the Istanbul shoreline.",
+  },
+  finland: {
+    bg: "#f7fbf7",
+    primary: "#237549",
+    secondary: "#88a558",
+    accent: "#2b715c",
+    hint: "Move across the forest and lake.",
+  },
+  spain: {
+    bg: "#fafbf3",
+    primary: "#6c7e22",
+    secondary: "#ab7441",
+    accent: "#8a8242",
+    hint: "Move across the olive branches and orchard rows.",
+  },
+  denmark: {
+    bg: "#fdf8f8",
+    primary: "#a63c55",
+    secondary: "#587c87",
+    accent: "#a76572",
+    hint: "Move across the playful circuit paths.",
+  },
   games: {
     bg: "#ffffff",
     primary: "#dc2626",
@@ -60,11 +90,36 @@ export const scenes: Record<SceneName, ScenePalette> = {
   },
 }
 
+// İlk iki katman kenarlarda, üçüncü katman sayfanın alt ufkunda çizilir.
+const schoolMotifs: Partial<Record<SceneName, readonly [string, string, string]>> = {
+  turkiye: [
+    "M-22 154 Q23 124 72 154 T167 154 T270 154 M-18 166 Q24 137 75 166 T174 166 T275 166 M-12 181 Q32 151 84 181 T185 181 T280 181 M16 195 H64 M102 202 H149 M185 194 H222 M-5 130 H40 M174 143 H212",
+    "M3 118 H234 M38 118 V28 H46 V118 M194 118 V28 H202 V118 M46 42 Q120 146 194 42 M67 66 V118 M92 86 V118 M120 95 V118 M148 86 V118 M173 66 V118 M3 82 Q24 69 38 42 M202 42 Q218 70 234 79 M19 118 V90 M216 118 V91 M108 46 Q115 37 122 45 Q128 37 135 43 M147 24 Q151 19 156 23 Q161 18 165 22",
+    "M0 155 Q75 142 148 155 T310 155 T470 155 T630 155 T800 155 M0 176 Q74 160 148 176 T310 176 T470 176 T630 176 T800 176 M14 122 L123 122 L104 135 H39 Z M53 122 V107 H87 L99 122 M70 107 V94 M655 125 H784 L761 138 H689 Z M691 125 V110 H747 L757 125 M713 110 V93 M728 110 V101 M298 159 H343 M475 173 H527",
+  ],
+  finland: [
+    "M-24 163 Q43 126 111 160 T262 153 M-18 179 Q49 145 121 177 T265 172 M0 195 Q43 174 92 193 M151 199 Q203 180 253 191 M27 12 l4 9 10 2 -10 3 -4 9 -3 -9 -10 -3 10 -2 Z M205 16 h20 M215 6 v20 M158 31 h12 M164 25 v12",
+    "M31 145 V116 M31 49 L8 90 H21 L0 116 H62 L43 90 H54 Z M100 153 V108 M100 9 L69 63 H85 L58 108 H142 L115 63 H131 Z M185 150 V124 M185 45 L157 94 H169 L150 124 H222 L202 94 H213 Z M138 144 V125 M138 85 L121 113 H129 L116 125 H160 L147 113 H155 Z M63 134 l7 -7 7 7 M202 143 l8 -8 7 8",
+    "M0 140 Q76 116 172 142 Q256 166 344 144 Q431 117 525 141 Q655 163 800 137 M0 165 Q90 144 171 164 Q270 185 361 166 Q456 143 528 163 Q663 185 800 161 M0 180 Q59 169 112 181 M320 188 Q386 173 452 187 M631 190 Q695 173 771 184 M75 148 h35 M230 154 h28 M558 152 h39",
+  ],
+  spain: [
+    "M-14 197 Q95 134 251 159 M-13 180 Q94 117 242 140 M-12 162 Q96 100 229 121 M-10 145 Q91 85 210 101 M14 175 l20 -12 M57 157 l22 -9 M121 143 l23 -2 M184 143 l24 4 M35 191 l22 -11 M101 168 l22 -4 M163 164 l22 2 M210 174 l21 5",
+    "M32 142 Q103 114 205 24 M76 120 Q40 111 38 75 Q76 80 76 120 M108 102 Q98 64 126 45 Q137 77 108 102 M124 90 Q157 105 184 76 Q155 69 124 90 M160 61 Q153 30 180 14 Q186 39 160 61 M178 49 Q210 52 226 27 Q198 25 178 49 M87 127 a7 10 0 1 0 0 20 a7 10 0 1 0 0 -20 M141 108 a6 9 0 1 0 0 18 a6 9 0 1 0 0 -18",
+    "M0 159 Q142 93 300 152 Q473 207 800 137 M0 176 Q142 112 300 168 Q473 224 800 154 M0 193 Q142 131 300 183 Q521 230 800 171 M25 142 Q88 112 145 118 M563 144 Q659 127 754 101 M593 144 a22 22 0 0 1 44 -4",
+  ],
+  denmark: [
+    "M-15 110 H56 L94 69 H140 L179 29 H223 M-10 155 H80 L113 122 H168 L211 79 H253 M56 110 V62 L29 35 M113 122 V175 H180 M80 155 L57 181 H13 M140 69 V42 L113 15 H81 M168 122 L193 149 H232 M20 91 H37 M194 55 H221 M194 166 H228",
+    "M223 23 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 M180 169 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 M29 29 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 M81 9 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 M13 175 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 M232 143 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 M89 86 h42 v25 h-42 Z M98 86 v-7 M109 86 v-7 M120 86 v-7 M98 111 v7 M109 111 v7 M120 111 v7",
+    "M0 150 H124 L159 123 H264 L301 150 H442 L477 129 H614 L656 153 H800 M0 184 H83 L125 158 H192 L231 184 H392 L432 163 H550 L587 179 H714 L752 154 H800 M159 123 V102 H211 M477 129 V107 H534 M301 150 V175 M656 153 V193 H689 M102 132 h21 M328 172 h33 M631 126 h29",
+  ],
+}
+
 const TAU = Math.PI * 2
 
 export function mountBackdrop(root: HTMLElement) {
   const name = (root.dataset.scene as SceneName) || "home"
   const palette = scenes[name] ?? scenes.home
+  const motif = schoolMotifs[name]?.map((path) => new Path2D(path))
   const canvas = root.querySelector<HTMLCanvasElement>("canvas")
   const button = root.querySelector<HTMLButtonElement>("button")
   if (!canvas || !button) return
@@ -132,6 +187,7 @@ export function mountBackdrop(root: HTMLElement) {
       y = targetY = h * 0.34
     }
     initNodes()
+    if (!enabled && motif) drawSchool(motif)
   }
 
   function drawRing(px: number, py: number, r: number, color: string, alpha: number, width = 1) {
@@ -381,6 +437,43 @@ export function mountBackdrop(root: HTMLElement) {
     drawRing(x, y, 48, palette.secondary, 0.12, 1)
   }
 
+  function drawSchool(paths: Path2D[]) {
+    const scale = Math.min(1.65, Math.max(0.72, w / 965))
+    const small = w < 640
+
+    const [detail, subject, horizon] = paths
+    ctx!.save()
+    ctx!.translate(0, h * (small ? 0.76 : 0.68))
+    ctx!.scale(w / 800, Math.min(h / 620, 1.3))
+    ctx!.strokeStyle = palette.accent
+    ctx!.globalAlpha = small ? 0.12 : 0.19
+    ctx!.lineWidth = 1
+    ctx!.stroke(horizon)
+    ctx!.restore()
+
+    for (const side of [-1, 1]) {
+      const cx = w * (side === -1 ? 0.11 : 0.89)
+      const cy = h * (side === -1 ? 0.36 : 0.67)
+      const near = Math.max(0, 1 - Math.hypot(cx - x, cy - y) / 330)
+      const drift = enabled ? Math.sin(clock * 0.55 + side) * 9 : 0
+
+      ctx!.save()
+      ctx!.translate(cx, cy + drift)
+      ctx!.scale(scale * side, scale)
+      ctx!.translate(-120, -100)
+      ctx!.lineWidth = 1.4
+      ctx!.lineCap = "round"
+      ctx!.lineJoin = "round"
+      const layers = [detail, subject]
+      layers.forEach((path, index) => {
+        ctx!.strokeStyle = index === 0 ? palette.secondary : palette.primary
+        ctx!.globalAlpha = (small ? 0.13 : 0.29) + (enabled ? near * 0.18 : 0)
+        ctx!.stroke(path)
+      })
+      ctx!.restore()
+    }
+  }
+
   function drawPulses(dt: number) {
     for (let i = pulses.length - 1; i >= 0; i--) {
       const p = pulses[i]
@@ -412,7 +505,8 @@ export function mountBackdrop(root: HTMLElement) {
 
     ctx!.clearRect(0, 0, w, h)
 
-    if (name === "home") drawHome(dt)
+    if (motif) drawSchool(motif)
+    else if (name === "home") drawHome(dt)
     else if (name === "guide") drawGuide(dt)
     else if (name === "project") drawProject()
     else if (name === "games") drawGames()
@@ -437,6 +531,7 @@ export function mountBackdrop(root: HTMLElement) {
       frame = requestAnimationFrame(render)
     } else {
       ctx!.clearRect(0, 0, w, h)
+      if (motif) drawSchool(motif)
     }
     syncButton()
   }
