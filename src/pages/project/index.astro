@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 import Icon from "@/components/Icon.astro"
+import ClearSketch from "@/components/ClearSketch.astro"
 import ClearWordmark from "@/components/ClearWordmark.astro"
 import PartnerCard from "@/components/PartnerCard.astro"
 import Card from "@/components/ui/Card.astro"
@@ -20,9 +21,12 @@ const letters = [
 ]
 ---
 
-<Layout title={t.title} description={t.description}>
-  <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+<Layout title={t.title} description={t.description} scene="project">
+  <section class="py-20 bg-transparent">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="mb-4 flex justify-center">
+        <ClearSketch name="network" size="md" />
+      </div>
       <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6"><ClearWordmark /></h1>
       <p class="text-xl text-gray-600 max-w-3xl mx-auto">
         <span class="block font-semibold text-gray-900">Critical Literacy and Ethical Awareness in Responsible Media</span>
@@ -31,7 +35,7 @@ const letters = [
     </div>
   </section>
 
-  <section class="py-16 bg-white">
+  <section class="py-16 bg-white/85 border-t border-gray-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <dl class="grid grid-cols-2 md:grid-cols-4 gap-6">
         {t.facts.map((fact) => (
@@ -44,7 +48,7 @@ const letters = [
     </div>
   </section>
 
-  <section class="py-16 bg-gray-50">
+  <section class="py-16 bg-gray-50/85">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.nameTitle}</h2>
@@ -52,7 +56,7 @@ const letters = [
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
         {letters.map((item) => (
-          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-center">
+          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-center transition hover:-translate-y-0.5 hover:shadow-md">
             <p class={`text-5xl font-bold ${item.color}`}>{item.letter}</p>
             <p class="mt-3 font-semibold text-gray-900">{item.word}</p>
           </div>
@@ -61,14 +65,14 @@ const letters = [
     </div>
   </section>
 
-  <section class="py-16 bg-white">
+  <section class="py-16 bg-white/85">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.goalsTitle}</h2>
       </div>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {t.goals.map((goal) => (
-          <Card>
+          <Card class="transition-shadow hover:shadow-md">
             <CardHeader>
               <Icon name={goal.icon} class="h-7 w-7 text-primary mb-2" />
               <CardDescription class="text-gray-700 text-base">{goal.text}</CardDescription>
@@ -79,7 +83,7 @@ const letters = [
     </div>
   </section>
 
-  <section class="py-16 bg-gray-50">
+  <section class="py-16 bg-gray-50/85">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.partnersTitle}</h2>

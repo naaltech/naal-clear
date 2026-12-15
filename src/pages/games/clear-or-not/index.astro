@@ -28,8 +28,8 @@ const data = {
 }
 ---
 
-<Layout title={t.title} description={t.description}>
-  <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+<Layout title={t.title} description={t.description} scene="games">
+  <section class="py-20 bg-transparent">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
         {t.title}
@@ -58,7 +58,7 @@ const data = {
               <span id="quiz-progress-label"></span>
             </div>
             <div class="h-1.5 w-full rounded-full bg-gray-100 mb-8">
-              <div id="quiz-progress-bar" class="h-1.5 rounded-full bg-primary transition-all" style="width: 0%"></div>
+              <div id="quiz-progress-bar" class="h-1.5 rounded-full bg-primary motion-safe:transition-[width] motion-safe:duration-300" style="width: 0%"></div>
             </div>
             <div id="quiz-emoji" class="text-5xl text-center mb-4" aria-hidden="true"></div>
             <p id="quiz-claim" class="text-xl md:text-2xl font-semibold text-gray-900 text-center mb-8"></p>
@@ -136,6 +136,23 @@ const data = {
   const questionView = $("quiz-question")
   const result = $("quiz-result")
   const feedback = $("quiz-feedback")
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
+
+  function reveal(element: HTMLElement) {
+    if (reducedMotion.matches) return
+    element.animate(
+      [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+      { duration: 220, easing: "ease-out" },
+    )
+  }
+
+  function pop(element: Element) {
+    if (reducedMotion.matches) return
+    element.animate(
+      { transform: ["scale(.86)", "scale(1.08)", "scale(1)"] },
+      { duration: 310, easing: "ease-out" },
+    )
+  }
   const answerButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-answer]"))
 
   let order: Question[] = []
@@ -180,6 +197,7 @@ const data = {
   function start() {
     order = pickRound()
     index = 0
+    $("quiz-progress-bar").style.width = "0%"
     score = 0
     missedSteps = {}
     intro.hidden = true
@@ -191,10 +209,11 @@ const data = {
   function show() {
     const q = order[index]
     $("quiz-progress-label").textContent = fill(t.questionOf, { n: index + 1, total: order.length })
-    $("quiz-progress-bar").style.width = `${(index / order.length) * 100}%`
     $("quiz-emoji").textContent = q.emoji
     $("quiz-claim").textContent = q.claim
     feedback.hidden = true
+    pop($("quiz-emoji"))
+    reveal($("quiz-claim"))
     for (const button of answerButtons) {
       button.disabled = false
       button.classList.remove("ring-2", "ring-green-600", "ring-red-600", "bg-green-50", "bg-red-50")
@@ -204,11 +223,16 @@ const data = {
   function answer(choice: Answer) {
     const q = order[index]
     const isCorrect = choice === q.answer
+    $("quiz-progress-bar").style.width = `${((index + 1) / order.length) * 100}%`
     if (isCorrect) score++
     else missedSteps[q.step] = (missedSteps[q.step] ?? 0) + 1
 
     for (const button of answerButtons) {
       button.disabled = true
+      if (button.dataset.answer === choice && !reducedMotion.matches) {
+        if (isCorrect) button.animate({ transform: ["scale(.98)", "scale(1.025)", "none"] }, 240)
+        else button.animate({ transform: ["none", "translateX(-4px)", "translateX(3px)", "none"] }, 220)
+      }
       if (button.dataset.answer === q.answer) button.classList.add("ring-2", "ring-green-600", "bg-green-50")
       else if (button.dataset.answer === choice) button.classList.add("ring-2", "ring-red-600", "bg-red-50")
     }
@@ -221,6 +245,7 @@ const data = {
     $("quiz-feedback-step").textContent = `${t.guideStep}: ${q.step}`
     $("quiz-next-label").textContent = index === order.length - 1 ? t.seeResults : t.next
     feedback.hidden = false
+    reveal(feedback)
     $("quiz-next").focus()
   }
 
@@ -233,6 +258,9 @@ const data = {
   function finish() {
     questionView.hidden = true
     result.hidden = false
+    reveal(result)
+    const trophy = result.querySelector("svg")
+    if (trophy) pop(trophy)
     $("quiz-score").textContent = fill(t.scoreTitle, { score, total: order.length })
     $("quiz-message").textContent = t.scoreMessages.find((m) => score >= m.min)?.text ?? ""
     const weakest = Object.entries(missedSteps).sort((a, b) => b[1] - a[1])[0]

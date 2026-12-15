@@ -1,0 +1,231 @@
+---
+---
+
+<div class="context-lens rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-6">
+    <div>
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-clear-c mb-1">
+        Interactive check · Step 03 Context
+      </p>
+      <h3 class="text-2xl font-bold text-gray-900">See beyond the crop</h3>
+      <p class="text-sm text-gray-600 mt-1 max-w-xl">
+        Move across the frame or toggle the full view. A tight crop can turn an ordinary moment into a dramatic headline.
+      </p>
+    </div>
+    <button
+      type="button"
+      class="context-lens-toggle inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 transition hover:bg-gray-50 cursor-pointer shrink-0"
+      aria-pressed="false"
+    >
+      Reveal full frame
+    </button>
+  </div>
+
+  <div
+    class="context-lens-stage relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 select-none"
+    tabindex="0"
+    role="region"
+    aria-label="Interactive comparison between a cropped frame and the full context"
+  >
+    <svg
+      viewBox="0 0 640 300"
+      class="block w-full h-auto"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <defs>
+        <clipPath id="context-lens-reveal">
+          <circle class="lens-clip-circle" cx="320" cy="150" r="0" />
+        </clipPath>
+      </defs>
+
+      {/* Katman 1: Tam bağlam (başlangıçta gizli/soluk, mercek veya tam görünümle açılır) */}
+      <g class="lens-ghost" opacity="0.16" stroke="#64748b" stroke-width="1.4">
+        <path d="M36 246h568" stroke-dasharray="5 5" />
+        <rect x="64" y="64" width="110" height="72" rx="6" />
+        <path d="M84 92h70M84 108h52" />
+        <circle cx="118" cy="186" r="14" />
+        <path d="M98 244c4-28 36-28 40 0" />
+        <circle cx="516" cy="182" r="15" />
+        <path d="M494 244c5-30 39-30 44 0" />
+        <rect x="468" y="62" width="112" height="58" rx="6" />
+        <path d="M486 84h76M486 100h54" />
+      </g>
+
+      {/* Merceğin içinde netleşen tam sahne */}
+      <g class="lens-full" clip-path="url(#context-lens-reveal)">
+        <rect x="0" y="0" width="640" height="300" fill="#ffffff" />
+        {/* Zemin çizgisi ve okul panosu */}
+        <path d="M36 246h568" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="54" y="52" width="128" height="80" rx="8" stroke="#1f2937" stroke-width="1.5" fill="#f8fafc" />
+        <path d="M72 78h92M72 96h64M72 114h78" stroke="var(--clear-c)" stroke-width="1.5" />
+        <text x="72" y="68" fill="#475569" font-size="10" font-family="var(--font-mono)">SCHOOL LIBRARY · 2024</text>
+
+        {/* Solda gülümseyen öğrenci */}
+        <circle cx="122" cy="184" r="15" stroke="#1f2937" stroke-width="1.6" fill="#ffffff" />
+        <path d="M116 187q6 5 12 0" stroke="var(--clear-l)" stroke-width="1.6" />
+        <path d="M100 246c5-30 39-30 44 0" stroke="#1f2937" stroke-width="1.6" />
+
+        {/* Ortada düşen kitapları birlikte tutan iki arkadaş */}
+        <circle cx="268" cy="136" r="17" stroke="#1f2937" stroke-width="1.7" fill="#ffffff" />
+        <path d="M262 140q6 5 12 0" stroke="var(--clear-l)" stroke-width="1.7" />
+        <path d="M248 246l8-76 28 8 10 68" stroke="#1f2937" stroke-width="1.7" />
+        <path d="M278 176l34-18" stroke="#1f2937" stroke-width="2" />
+
+        <circle cx="378" cy="138" r="17" stroke="#1f2937" stroke-width="1.7" fill="#ffffff" />
+        <path d="M372 142q6 5 12 0" stroke="var(--clear-l)" stroke-width="1.7" />
+        <path d="M358 246l10-68 28-8 8 76" stroke="#1f2937" stroke-width="1.7" />
+        <path d="M366 176l-34-18" stroke="#1f2937" stroke-width="2" />
+
+        {/* Yakalanan kitap yığını */}
+        <rect x="304" y="142" width="38" height="11" rx="2" fill="#eff6ff" stroke="var(--clear-c)" stroke-width="1.6" />
+        <rect x="308" y="130" width="34" height="11" rx="2" fill="#fef3c7" stroke="var(--clear-e)" stroke-width="1.6" />
+        <rect x="302" y="154" width="42" height="11" rx="2" fill="#ecfdf5" stroke="var(--clear-l)" stroke-width="1.6" />
+
+        {/* Sağda fotoğraf çeken/izleyen öğrenci ve tarih notu */}
+        <circle cx="516" cy="184" r="15" stroke="#1f2937" stroke-width="1.6" fill="#ffffff" />
+        <path d="M510 187q6 5 12 0" stroke="var(--clear-l)" stroke-width="1.6" />
+        <path d="M494 246c5-30 39-30 44 0" stroke="#1f2937" stroke-width="1.6" />
+        <rect x="458" y="52" width="132" height="66" rx="8" stroke="var(--clear-l)" stroke-width="1.5" fill="#f0fdf4" />
+        <text x="472" y="74" fill="#166534" font-size="10" font-family="var(--font-mono)" font-weight="600">FULL CONTEXT</text>
+        <text x="472" y="92" fill="#374151" font-size="11">Helping catch dropped</text>
+        <text x="472" y="107" fill="#374151" font-size="11">books — not a fight.</text>
+      </g>
+
+      {/* Katman 2: Her zaman görünen dar kırpılmış kare */}
+      <g>
+        <rect
+          x="236"
+          y="108"
+          width="172"
+          height="92"
+          rx="6"
+          fill="#ffffff"
+          fill-opacity="0.72"
+          stroke="var(--clear-a)"
+          stroke-width="2"
+          stroke-dasharray="6 4"
+        />
+        {/* Dar kare içinde sadece hızla uzanan iki kol */}
+        <path d="M278 176l34-18" stroke="#1f2937" stroke-width="2.2" />
+        <path d="M366 176l-34-18" stroke="#1f2937" stroke-width="2.2" />
+        <path d="M312 152l8-8M326 152l-8-8" stroke="var(--clear-a)" stroke-width="1.8" />
+        <rect x="246" y="116" width="152" height="20" rx="4" fill="#fef2f2" />
+        <text x="254" y="129" fill="#b91c1c" font-size="9.5" font-family="var(--font-mono)" font-weight="600">
+          CROPPED: "CAMPUS CLASH?"
+        </text>
+      </g>
+
+      {/* Mercek çemberi */}
+      <circle
+        class="lens-ring"
+        cx="320"
+        cy="150"
+        r="0"
+        stroke="var(--clear-c)"
+        stroke-width="1.75"
+        stroke-dasharray="4 4"
+      />
+    </svg>
+  </div>
+
+  <p class="context-lens-caption mt-4 text-sm text-gray-600">
+    <span class="font-medium text-gray-900">What is missing?</span> Check the full scene, the date and the original source before reacting to a cropped clip.
+  </p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".context-lens")
+  if (root) {
+    const stage = root.querySelector<HTMLElement>(".context-lens-stage")!
+    const svg = stage.querySelector<SVGSVGElement>("svg")!
+    const clipCircle = svg.querySelector<SVGCircleElement>(".lens-clip-circle")!
+    const lensRing = svg.querySelector<SVGCircleElement>(".lens-ring")!
+    const toggle = root.querySelector<HTMLButtonElement>(".context-lens-toggle")!
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)")
+
+    let revealed = false
+    let hovering = false
+    let targetX = 320
+    let targetY = 150
+    let targetR = 0
+    let cx = 320
+    let cy = 150
+    let cr = 0
+    let raf = 0
+
+    function setCircle(x: number, y: number, r: number) {
+      clipCircle.setAttribute("cx", x.toFixed(1))
+      clipCircle.setAttribute("cy", y.toFixed(1))
+      clipCircle.setAttribute("r", Math.max(0, r).toFixed(1))
+      lensRing.setAttribute("cx", x.toFixed(1))
+      lensRing.setAttribute("cy", y.toFixed(1))
+      lensRing.setAttribute("r", revealed ? "0" : Math.max(0, r).toFixed(1))
+    }
+
+    function tick() {
+      cx += (targetX - cx) * 0.16
+      cy += (targetY - cy) * 0.16
+      cr += (targetR - cr) * 0.16
+      setCircle(cx, cy, cr)
+      if (Math.abs(targetX - cx) > 0.3 || Math.abs(targetY - cy) > 0.3 || Math.abs(targetR - cr) > 0.3) {
+        raf = requestAnimationFrame(tick)
+      } else {
+        raf = 0
+        setCircle(targetX, targetY, targetR)
+      }
+    }
+
+    function schedule() {
+      if (reduced.matches) {
+        cx = targetX
+        cy = targetY
+        cr = targetR
+        setCircle(cx, cy, cr)
+        return
+      }
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+
+    function toSvgCoords(e: PointerEvent) {
+      const rect = svg.getBoundingClientRect()
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * 640,
+        y: ((e.clientY - rect.top) / rect.height) * 300,
+      }
+    }
+
+    stage.addEventListener("pointermove", (e) => {
+      if (revealed) return
+      const pt = toSvgCoords(e)
+      targetX = pt.x
+      targetY = pt.y
+      targetR = 138
+      hovering = true
+      schedule()
+    })
+
+    stage.addEventListener("pointerleave", () => {
+      hovering = false
+      if (!revealed) {
+        targetR = 0
+        schedule()
+      }
+    })
+
+    toggle.addEventListener("click", () => {
+      revealed = !revealed
+      toggle.setAttribute("aria-pressed", String(revealed))
+      toggle.textContent = revealed ? "Return to crop" : "Reveal full frame"
+      if (revealed) {
+        targetX = 320
+        targetY = 150
+        targetR = 420
+      } else {
+        targetR = hovering ? 138 : 0
+      }
+      schedule()
+    })
+  }
+</script>

@@ -22,8 +22,8 @@ const description = t.description.replace("{country}", partner.country).replace(
 const host = new URL(partner.website).host + new URL(partner.website).pathname.replace(/\/$/, "")
 ---
 
-<Layout title={partner.school} description={description}>
-  <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+<Layout title={partner.school} description={description} scene="project">
+  <section class="py-20 bg-transparent">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="mx-auto mb-8 flex h-36 items-center justify-center rounded-xl border bg-white p-6 shadow-sm w-fit min-w-48">
         <img src={partner.logo} alt={`${partner.school} logo`} class="max-h-24 max-w-xs object-contain" />

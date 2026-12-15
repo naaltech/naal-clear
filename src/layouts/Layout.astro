@@ -4,15 +4,18 @@ import "@fontsource-variable/geist-mono"
 import "@/styles/global.css"
 import Footer from "@/components/Footer.astro"
 import Header from "@/components/Header.astro"
+import PageBackdrop from "@/components/PageBackdrop.astro"
+import type { SceneName } from "@/lib/backdrop"
 import { content } from "@/lib/content"
 import { siteName } from "@/lib/site"
 
 interface Props {
   title?: string
   description?: string
+  scene?: SceneName
 }
 
-const { title, description } = Astro.props
+const { title, description, scene = "home" } = Astro.props
 const t = content
 
 const pageTitle = title ? `${title} | ${siteName}` : siteName
@@ -49,8 +52,9 @@ const ogImage = new URL("/og.jpg", Astro.site)
     <meta name="twitter:description" content={description ?? t.meta.ogDescription} />
     <meta name="twitter:image" content={ogImage} />
   </head>
-  <body>
-    <div class="min-h-screen bg-white">
+  <body class="bg-white text-foreground">
+    <PageBackdrop scene={scene} />
+    <div class="relative z-10 min-h-screen">
       <Header />
       <slot />
       <Footer />

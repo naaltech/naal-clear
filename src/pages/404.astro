@@ -1,14 +1,19 @@
 ---
 import Layout from "@/layouts/Layout.astro"
+import ClearSketch from "@/components/ClearSketch.astro"
 import Button from "@/components/ui/Button.astro"
 import { content } from "@/lib/content"
 
 const t = content.notFound
 ---
 
-<Layout title={t.title}>
-  <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+<Layout title={t.title} scene="notfound">
+  <section class="py-24 bg-transparent">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="mb-6 flex justify-center">
+        <ClearSketch name="broken-signal" size="lg" />
+      </div>
+      <p class="font-mono text-sm font-semibold text-clear-a mb-3">404 · Signal lost</p>
       <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">{t.title}</h1>
       <p class="text-xl text-gray-600 mb-8">{t.text}</p>
       <Button href="/" size="lg" class="px-8">{t.back}</Button>

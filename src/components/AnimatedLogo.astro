@@ -1,0 +1,86 @@
+---
+interface Props { alt: string }
+const { alt } = Astro.props
+
+// Kesim sınırları özgün çizimin 1000 × 933 piksel koordinatlarında.
+const letters = [
+  "165,445 181,419 216,402 281,395 296,497 273,534 223,542 166,539",
+  "315,396 382,391 426,470 426,514 372,525 324,525 324,498",
+  "445,405 493,393 536,394 549,440 549,513 454,522",
+  "576,387 657,387 704,486 699,523 576,521",
+  "726,389 791,391 834,416 847,511 826,536 728,522",
+]
+const stars = [
+  [98,638,20], [189,725,20], [118,398,22], [202,366,23],
+  [358,110,21], [368,61,19], [632,49,19], [642,93,20],
+  [819,369,21], [884,393,20], [793,700,24], [756,753,20],
+]
+---
+<svg class="mx-auto block w-full max-w-sm" viewBox="0 0 1000 933" role="img" aria-label={alt} data-clear-logo>
+  <image id="clear-drawing" href="/images/clear-logo.svg" width="1000" height="933" />
+  {letters.map((points, i) => (
+    <g>
+      <clipPath id={`letter-${i}`}><polygon points={points} /></clipPath>
+      <polygon points={points} fill="white" />
+      <g class="letter" style={`--delay:${i * 140}ms;transform-origin:${230 + i * 138}px 455px`}>
+        <use href="#clear-drawing" clip-path={`url(#letter-${i})`} />
+      </g>
+    </g>
+  ))}
+  {stars.map(([x,y,r], i) => (
+    <g>
+      <rect x={x-r} y={y-r} width={2*r} height={2*r} fill="white" />
+      <g class="star" style={`--delay:${i * 125}ms;transform-origin:${x}px ${y}px`}>
+        <svg x={x-r} y={y-r} width={2*r} height={2*r}
+        viewBox={`${x-r} ${y-r} ${2*r} ${2*r}`}>
+          <use href="#clear-drawing" />
+        </svg>
+      </g>
+    </g>
+  ))}
+  <radialGradient id="idea">
+    <stop stop-color="white" />
+    <stop offset=".42" stop-color="gold" stop-opacity=".7" />
+    <stop offset="1" stop-color="gold" stop-opacity="0" />
+  </radialGradient>
+  <circle class="light" cx="501" cy="702" r="106" fill="url(#idea)" />
+</svg>
+
+<style>
+  .star, .letter { mix-blend-mode: multiply; }
+  .light { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .playing .letter { animation: bounce .68s ease-in-out var(--delay); }
+    .playing .star {
+      animation: sparkle .86s ease-in-out var(--delay);
+    }
+    .playing .light { animation: illuminate 1.4s ease-in-out 1.2s; }
+  }
+  @keyframes bounce {
+    32% { transform: translateY(-10px) rotate(-4deg); }
+    65% { transform: translateY(2px) rotate(2deg); }
+  }
+  @keyframes sparkle {
+    28% { transform: scale(.55) rotate(-18deg); }
+    60% { transform: scale(1.25) rotate(12deg); }
+  }
+  @keyframes illuminate {
+    25%, 65% { opacity: .85; }
+    42% { opacity: .35; }
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) entry.target.classList.add("playing")
+    }
+  }, { threshold: .6 })
+  document.querySelectorAll("[data-clear-logo]").forEach(logo => {
+    observer.observe(logo)
+    logo.addEventListener("pointerenter", () => logo.classList.add("playing"))
+    logo.addEventListener("animationend", event => {
+      if (event.target instanceof SVGCircleElement) logo.classList.remove("playing")
+    })
+  })
+</script>

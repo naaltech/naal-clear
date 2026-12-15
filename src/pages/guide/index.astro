@@ -1,6 +1,8 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 import Icon from "@/components/Icon.astro"
+import ClearSketch, { type SketchName } from "@/components/ClearSketch.astro"
+import ContextLens from "@/components/ContextLens.astro"
 import Card from "@/components/ui/Card.astro"
 import CardHeader from "@/components/ui/CardHeader.astro"
 import CardTitle from "@/components/ui/CardTitle.astro"
@@ -9,10 +11,20 @@ import CardDescription from "@/components/ui/CardDescription.astro"
 import { content } from "@/lib/content"
 
 const t = content.guide
+
+const stepMeta: { sketch: SketchName; badge: string; question: string }[] = [
+  { sketch: "source", badge: "bg-clear-c", question: "text-clear-c" },
+  { sketch: "evidence", badge: "bg-clear-l", question: "text-clear-l" },
+  { sketch: "context", badge: "bg-clear-e", question: "text-amber-700" },
+  { sketch: "purpose", badge: "bg-clear-a", question: "text-clear-a" },
+  { sketch: "sharing", badge: "bg-clear-r", question: "text-clear-r" },
+]
+
+const conceptSketches: SketchName[] = ["literacy", "critical", "reliability", "bias"]
 ---
 
-<Layout title={t.title} description={t.description}>
-  <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+<Layout title={t.title} description={t.description} scene="guide">
+  <section class="py-20 bg-transparent">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
         {t.title}
@@ -22,50 +34,73 @@ const t = content.guide
     </div>
   </section>
 
-  <section class="py-16 bg-white">
+  <section class="py-16 bg-white/85 border-t border-gray-100">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <ol class="space-y-6">
-        {t.steps.map((step, index) => (
-          <li>
-            <Card>
-              <CardHeader class="grid-cols-[auto_1fr] grid-rows-1 gap-4">
-                <span class="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold">
-                  {index + 1}
-                </span>
-                <div>
-                  <CardTitle class="text-lg text-gray-900">
-                    {step.title}
-                  </CardTitle>
-                  <p class="mt-1 font-medium text-primary">{step.question}</p>
+        {t.steps.map((step, index) => {
+          const meta = stepMeta[index]
+          return (
+            <li>
+              <Card class="transition-shadow hover:shadow-md">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pr-6">
+                  <div class="flex-1 min-w-0">
+                    <CardHeader class="grid-cols-[auto_1fr] grid-rows-1 gap-4">
+                      <span class:list={["flex size-10 items-center justify-center rounded-full text-white font-semibold", meta.badge]}>
+                        {index + 1}
+                      </span>
+                      <div>
+                        <CardTitle class="text-lg text-gray-900">
+                          {step.title}
+                        </CardTitle>
+                        <p class:list={["mt-1 font-medium", meta.question]}>{step.question}</p>
+                      </div>
+                    </CardHeader>
+                    <CardContent class="pt-4">
+                      <p class="text-gray-600">{step.text}</p>
+                    </CardContent>
+                  </div>
+                  <div class="pl-6 pb-2 sm:pl-0 sm:pb-0">
+                    <ClearSketch name={meta.sketch} size="md" />
+                  </div>
                 </div>
-              </CardHeader>
-              <CardContent>
-                <p class="text-gray-600">{step.text}</p>
-              </CardContent>
-            </Card>
-          </li>
-        ))}
+              </Card>
+            </li>
+          )
+        })}
       </ol>
+
       <div class="mt-10 flex flex-wrap justify-center gap-3">
-        {t.habits.map((habit) => (
-          <span class="rounded-md border bg-gray-50 px-4 py-2 text-sm font-medium text-gray-900">{habit}</span>
+        {t.habits.map((habit, i) => (
+          <span class="inline-flex items-center gap-2 rounded-md border bg-white px-4 py-2 text-sm font-medium text-gray-900 shadow-xs">
+            <span class="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+            {habit}
+          </span>
         ))}
+      </div>
+
+      <div class="mt-14">
+        <ContextLens />
       </div>
     </div>
   </section>
 
-  <section class="py-16 bg-gray-50">
+  <section class="py-16 bg-gray-50/85">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.conceptsTitle}</h2>
         <p class="text-gray-600 max-w-2xl mx-auto">{t.conceptsLead}</p>
       </div>
       <div class="grid sm:grid-cols-2 gap-6">
-        {t.concepts.map((concept) => (
-          <Card>
+        {t.concepts.map((concept, index) => (
+          <Card class="transition-shadow hover:shadow-md">
             <CardHeader>
-              <CardTitle class="text-gray-900">{concept.title}</CardTitle>
-              <CardDescription class="text-gray-600 text-base mt-1">{concept.text}</CardDescription>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <CardTitle class="text-gray-900">{concept.title}</CardTitle>
+                  <CardDescription class="text-gray-600 text-base mt-2">{concept.text}</CardDescription>
+                </div>
+                <ClearSketch name={conceptSketches[index]} size="sm" />
+              </div>
             </CardHeader>
           </Card>
         ))}
@@ -73,7 +108,7 @@ const t = content.guide
     </div>
   </section>
 
-  <section class="py-16 bg-white">
+  <section class="py-16 bg-white/85">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <Icon name="document-text" class="h-12 w-12 text-gray-600 mx-auto mb-6" />
       <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.posterTitle}</h2>

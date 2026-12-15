@@ -1,6 +1,8 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 import Icon from "@/components/Icon.astro"
+import ClearSketch, { type SketchName } from "@/components/ClearSketch.astro"
+import AnimatedLogo from "@/components/AnimatedLogo.astro"
 import ClearWordmark from "@/components/ClearWordmark.astro"
 import SocialIcon from "@/components/SocialIcon.astro"
 import Button from "@/components/ui/Button.astro"
@@ -15,11 +17,17 @@ import { content } from "@/lib/content"
 import { partners, routes, surveyUrl } from "@/lib/site"
 
 const t = content.home
+const topicAccents: { sketch: SketchName; border: string }[] = [
+  { sketch: "critical", border: "border-t-clear-c" },
+  { sketch: "literacy", border: "border-t-clear-l" },
+  { sketch: "sharing", border: "border-t-clear-e" },
+  { sketch: "reliability", border: "border-t-clear-r" },
+]
 ---
 
-<Layout>
+<Layout scene="home">
       {/* Hero Section */}
-      <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section class="py-20 bg-transparent">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p class="text-sm font-medium text-primary mb-4">Erasmus+ KA210-SCH · 2026–2028</p>
           <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
@@ -46,7 +54,7 @@ const t = content.home
       </section>
 
       {/* Project Info */}
-      <section class="py-16 bg-white">
+      <section class="py-16 bg-white/85 border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid md:grid-cols-2 gap-12 items-center">
             <div>
@@ -61,42 +69,43 @@ const t = content.home
               </Button>
             </div>
             <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-8">
-              <img
-                loading="lazy"
-                src="/images/clear-logo.webp"
-                alt={t.logoAlt}
-                width={1000}
-                height={933}
-                class="rounded-lg mx-auto max-w-sm w-full"
-              />
+              <a href="/images/clear-logo.svg" class="block mx-auto max-w-sm cursor-zoom-in" target="_blank" rel="noopener">
+                <AnimatedLogo alt={t.logoAlt} />
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {/* Topics */}
-      <section class="py-16 bg-gray-50">
+      <section class="py-16 bg-gray-50/85">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center mb-12">
             <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.topicsTitle}</h2>
             <p class="text-gray-600 max-w-2xl mx-auto">{t.topicsLead}</p>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {t.topics.map((topic) => (
-              <Card>
-                <CardHeader>
-                  <Icon name={topic.icon} class="h-8 w-8 text-primary mb-3" />
-                  <CardTitle class="text-gray-900">{topic.title}</CardTitle>
-                  <CardDescription class="text-gray-600 mt-2">{topic.description}</CardDescription>
-                </CardHeader>
-              </Card>
-            ))}
+            {t.topics.map((topic, index) => {
+              const meta = topicAccents[index]
+              return (
+                <Card class:list={["border-t-2 transition-shadow hover:shadow-md", meta.border]}>
+                  <CardHeader>
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                      <Icon name={topic.icon} class="h-7 w-7 text-primary mt-1" />
+                      <ClearSketch name={meta.sketch} size="sm" />
+                    </div>
+                    <CardTitle class="text-gray-900">{topic.title}</CardTitle>
+                    <CardDescription class="text-gray-600 mt-2">{topic.description}</CardDescription>
+                  </CardHeader>
+                </Card>
+              )
+            })}
           </div>
         </div>
       </section>
 
       {/* Partners */}
-      <section class="py-16 bg-white">
+      <section class="py-16 bg-white/85">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center mb-12">
             <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.partnersTitle}</h2>
@@ -109,7 +118,7 @@ const t = content.home
       </section>
 
       {/* Guide teaser */}
-      <section class="py-16 bg-gray-50">
+      <section class="py-16 bg-gray-50/85">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid md:grid-cols-2 gap-12 items-center">
             <div class="order-2 md:order-1 bg-white rounded-lg shadow-lg p-4">
@@ -139,7 +148,7 @@ const t = content.home
       </section>
 
       {/* Survey */}
-      <section class="py-16 bg-white">
+      <section class="py-16 bg-white/85">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Icon name="clipboard-document-list" class="h-12 w-12 text-gray-600 mx-auto mb-6" />
           <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.surveyTitle}</h2>
@@ -153,7 +162,7 @@ const t = content.home
       </section>
 
       {/* FAQ Section */}
-      <section class="py-16 bg-gray-50">
+      <section class="py-16 bg-gray-50/85">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center mb-12">
             <h2 class="text-3xl font-bold text-gray-900 mb-4">{t.faqTitle}</h2>

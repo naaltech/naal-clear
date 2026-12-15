@@ -381,7 +381,7 @@ export const content = {
       { src: "/images/tanitim-salon.webp", alt: "Introducing the C.L.E.A.R. project to students in the conference hall", caption: "Project introduction, conference hall" },
       { src: "/images/tanitim-sahne.webp", alt: "C.L.E.A.R. student project presentation on stage", caption: "Student project presentation" },
       { src: "/images/temel-kavramlar.webp", alt: "Presentation slide: Key Concepts 1, Understanding the Media", caption: "Key Concepts: Understanding the Media" },
-      { src: "/images/clear-logo.webp", alt: "Hand-drawn C.L.E.A.R. Erasmus+ project logo", caption: "Project logo" },
+      { src: "/images/clear-logo.svg", alt: "Hand-drawn C.L.E.A.R. Erasmus+ project logo", caption: "Project logo" },
       { src: "/images/medya-okuryazarligi-poster.webp", alt: "Media Literacy poster", caption: "Media literacy poster" },
     ],
     moreBefore: "For more, see our school's",
