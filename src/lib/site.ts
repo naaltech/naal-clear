@@ -3,6 +3,10 @@ export const siteName = "C.L.E.A.R. | Erasmus+ KA210-SCH"
 export const surveyUrl =
   "https://docs.google.com/forms/d/e/1FAIpQLSczLu_xyU59FAyDKlNbE-PaVkZ6PWKvqntgIYpzCW2SOhUWmA/viewform"
 
+export const aiFrameworkUrl = "https://www.unesco.org/en/articles/ai-competency-framework-students"
+
+export const aiBookletPath = "/files/ai-competency-framework-booklet.pdf"
+
 export interface SocialLink {
   type: "instagram" | "facebook" | "x"
   url: string

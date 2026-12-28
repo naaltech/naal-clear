@@ -144,6 +144,13 @@ export const content = {
       { title: "Source Reliability", text: "Evaluating whether the source of information is trustworthy and verifiable." },
       { title: "Bias", text: "Presenting a topic from a particular perspective or deliberately highlighting certain information." },
     ],
+    aiTitle: "AI Competency Framework for Students",
+    aiText:
+      "UNESCO's framework describes twelve competencies that help students use AI safely and responsibly, and take part in shaping it. Our eight-page booklet explains them in short.",
+    aiLanguages: "UNESCO's page links to the full document in several languages, including English, Spanish and Turkish.",
+    aiCta: "Visit the UNESCO Page",
+    aiBooklet: "Open the Booklet (PDF)",
+    aiCoverAlt: "Cover of the C.L.E.A.R. booklet on UNESCO's AI competency framework for students",
     posterTitle: "Poster",
     posterLead: "The guide as a poster. Feel free to use it in your classroom or on a notice board.",
     posterAlt: "Media Literacy poster: Think before you believe. Check before you share.",
