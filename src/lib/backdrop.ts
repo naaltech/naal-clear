@@ -7,7 +7,6 @@ interface ScenePalette {
   primary: string
   secondary: string
   accent: string
-  hint: string
 }
 
 export const scenes: Record<SceneName, ScenePalette> = {
@@ -16,77 +15,66 @@ export const scenes: Record<SceneName, ScenePalette> = {
     primary: "#2563eb",
     secondary: "#16a34a",
     accent: "#dc2626",
-    hint: "Move across the page to clarify scattered signals.",
   },
   guide: {
     bg: "#ffffff",
     primary: "#1d4ed8",
     secondary: "#d97706",
     accent: "#7c3aed",
-    hint: "Move or tap to sweep the verification lens.",
   },
   project: {
     bg: "#ffffff",
     primary: "#2563eb",
     secondary: "#16a34a",
     accent: "#7c3aed",
-    hint: "Move across the network to connect partner nodes.",
   },
   turkiye: {
     bg: "#f7fbff",
     primary: "#1576ac",
     secondary: "#c1444b",
     accent: "#285987",
-    hint: "Move across the Istanbul shoreline.",
   },
   finland: {
     bg: "#f7fbf7",
     primary: "#237549",
     secondary: "#88a558",
     accent: "#2b715c",
-    hint: "Move across the forest and lake.",
   },
   spain: {
     bg: "#fafbf3",
     primary: "#6c7e22",
     secondary: "#ab7441",
     accent: "#8a8242",
-    hint: "Move across the olive branches and orchard rows.",
   },
   denmark: {
     bg: "#fdf8f8",
     primary: "#a63c55",
     secondary: "#587c87",
     accent: "#a76572",
-    hint: "Move across the playful circuit paths.",
   },
   games: {
     bg: "#ffffff",
     primary: "#dc2626",
     secondary: "#2563eb",
     accent: "#d97706",
-    hint: "Move or tap to steer the live feed signals.",
   },
   word: {
     bg: "#ffffff",
     primary: "#7c3aed",
     secondary: "#2563eb",
     accent: "#d97706",
-    hint: "Move across the canvas to ripple the word field.",
   },
   gallery: {
     bg: "#ffffff",
     primary: "#374151",
     secondary: "#2563eb",
     accent: "#16a34a",
-    hint: "Move across the light table to align the viewfinder.",
   },
   notfound: {
     bg: "#ffffff",
     primary: "#dc2626",
     secondary: "#1d4ed8",
     accent: "#6b7280",
-    hint: "Move across the signal to tune the broken frequency.",
   },
 }
 
@@ -135,13 +123,9 @@ export function mountBackdrop(root: HTMLElement) {
   let dpr = 1
   let x = 0
   let y = 0
-  let targetX = 0
-  let targetY = 0
   let clock = 0
   let last = 0
   let frame = 0
-  let pointerActive = false
-  let lastPointer = 0
   let enabled = !reduced.matches && localStorage.getItem(storageKey) !== "off"
 
   const pulses: { x: number; y: number; age: number; color: string }[] = []
@@ -182,10 +166,8 @@ export function mountBackdrop(root: HTMLElement) {
     canvas!.style.width = `${w}px`
     canvas!.style.height = `${h}px`
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
-    if (!pointerActive) {
-      x = targetX = w * 0.68
-      y = targetY = h * 0.34
-    }
+    x = w * 0.68
+    y = h * 0.34
     initNodes()
     if (!enabled && motif) drawSchool(motif)
   }
@@ -202,7 +184,7 @@ export function mountBackdrop(root: HTMLElement) {
   }
 
   function drawHome(dt: number) {
-    // Sinyal ve gürültü: imleç yaklaştıkça noktalar hizalanır ve ince bağlar kurar
+    // Sinyal ve gürültü: odak yaklaştıkça noktalar belirginleşir ve ince bağlar kurar
     const radius = Math.min(260, Math.max(150, w * 0.22))
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i]
@@ -244,13 +226,10 @@ export function mountBackdrop(root: HTMLElement) {
       ctx!.fill()
       ctx!.restore()
     }
-
-    drawRing(x, y, 56 + Math.sin(clock * 1.4) * 5, palette.primary, 0.12, 1)
-    drawRing(x, y, 92 + Math.cos(clock * 1.1) * 6, palette.secondary, 0.08, 0.85)
   }
 
   function drawGuide(dt: number) {
-    // Doğrulama merceği: sakin nokta ızgarası + imleç çevresinde odaklanan mercek halkası
+    // Doğrulama merceği: sakin nokta ızgarası + üzerinde gezen odak
     const step = 64
     const focusR = 190
     ctx!.save()
@@ -266,21 +245,6 @@ export function mountBackdrop(root: HTMLElement) {
         ctx!.fill()
       }
     }
-    ctx!.restore()
-
-    // Mercek nişangâhı
-    drawRing(x, y, 66, palette.primary, 0.14, 1)
-    drawRing(x, y, 108, palette.secondary, 0.08, 0.85)
-    ctx!.save()
-    ctx!.globalAlpha = 0.1
-    ctx!.strokeStyle = palette.primary
-    ctx!.lineWidth = 0.8
-    ctx!.beginPath()
-    ctx!.moveTo(x - 16, y)
-    ctx!.lineTo(x + 16, y)
-    ctx!.moveTo(x, y - 16)
-    ctx!.lineTo(x, y + 16)
-    ctx!.stroke()
     ctx!.restore()
 
     // Hareketli küçük referans düğümleri
@@ -321,20 +285,6 @@ export function mountBackdrop(root: HTMLElement) {
         ctx!.restore()
       }
 
-      const d = Math.hypot(anchors[i].x - x, anchors[i].y - y)
-      const pull = Math.max(0, 1 - d / 360)
-      if (pull > 0.02) {
-        ctx!.save()
-        ctx!.globalAlpha = pull * 0.22
-        ctx!.strokeStyle = anchors[i].color
-        ctx!.lineWidth = 1
-        ctx!.beginPath()
-        ctx!.moveTo(anchors[i].x, anchors[i].y)
-        ctx!.lineTo(x, y)
-        ctx!.stroke()
-        ctx!.restore()
-      }
-
       drawRing(anchors[i].x, anchors[i].y, 26 + Math.sin(clock + i) * 4, anchors[i].color, 0.14, 1)
       ctx!.save()
       ctx!.globalAlpha = 0.34
@@ -344,12 +294,10 @@ export function mountBackdrop(root: HTMLElement) {
       ctx!.fill()
       ctx!.restore()
     }
-
-    drawRing(x, y, 42, palette.primary, 0.1, 1)
   }
 
   function drawGames() {
-    // Akış dalgaları: 3 sakin yatay sinyal eğrisi, imleç yaklaştığında hafifçe bükülür
+    // Akış dalgaları: 3 sakin yatay sinyal eğrisi, odak yaklaştığında hafifçe bükülür
     const colors = [palette.primary, palette.secondary, palette.accent]
     const bands = [0.24, 0.52, 0.78]
     bands.forEach((ratio, idx) => {
@@ -374,7 +322,7 @@ export function mountBackdrop(root: HTMLElement) {
   }
 
   function drawWord(dt: number) {
-    // Sakin kelime parçacıkları ve imleç halkaları
+    // Sakin kelime parçacıkları
     for (const n of nodes) {
       n.x += Math.cos(clock * 0.3 + n.phase) * 8 * dt
       n.y += Math.sin(clock * 0.25 + n.phase) * 6 * dt
@@ -389,11 +337,10 @@ export function mountBackdrop(root: HTMLElement) {
       ctx!.stroke()
       ctx!.restore()
     }
-    drawRing(x, y, 52, palette.primary, 0.11, 1)
   }
 
   function drawGallery() {
-    // Işık masası: köşe kadraj işaretleri ve imleç vizörü
+    // Işık masası: kendi kendine gezen kadraj işaretleri
     const size = 44
     ctx!.save()
     ctx!.globalAlpha = 0.14
@@ -418,7 +365,7 @@ export function mountBackdrop(root: HTMLElement) {
   }
 
   function drawNotFound() {
-    // Kırık sinyal: iki dalga, imleç yaklaştıkça hizalanır
+    // Kırık sinyal: iki dalga, odak yaklaştıkça hizalanır
     const mid = h * 0.48
     const align = Math.max(0, 1 - Math.abs(y - mid) / 260)
     ctx!.save()
@@ -434,7 +381,6 @@ export function mountBackdrop(root: HTMLElement) {
     }
     ctx!.stroke()
     ctx!.restore()
-    drawRing(x, y, 48, palette.secondary, 0.12, 1)
   }
 
   function drawSchool(paths: Path2D[]) {
@@ -493,11 +439,9 @@ export function mountBackdrop(root: HTMLElement) {
     last = now
     clock += dt
 
-    // Boşta sakin, sürekli hareket
-    if (!pointerActive || now - lastPointer > 3500) {
-      targetX = w * (0.5 + Math.cos(clock * 0.24) * 0.24)
-      targetY = h * (0.42 + Math.sin(clock * 0.31) * 0.18)
-    }
+    // Odak noktası imleçten bağımsız, sakin bir yörüngede gezer
+    const targetX = w * (0.5 + Math.cos(clock * 0.24) * 0.24)
+    const targetY = h * (0.42 + Math.sin(clock * 0.31) * 0.18)
 
     const ease = 1 - Math.exp(-dt * 5.5)
     x += (targetX - x) * ease
@@ -536,19 +480,8 @@ export function mountBackdrop(root: HTMLElement) {
     syncButton()
   }
 
-  function onPointerMove(e: PointerEvent) {
-    targetX = e.clientX
-    targetY = e.clientY
-    pointerActive = true
-    lastPointer = performance.now()
-  }
-
   function onPointerDown(e: PointerEvent) {
     if (!enabled) return
-    targetX = e.clientX
-    targetY = e.clientY
-    pointerActive = true
-    lastPointer = performance.now()
     pulses.push({
       x: e.clientX,
       y: e.clientY,
@@ -571,7 +504,6 @@ export function mountBackdrop(root: HTMLElement) {
   })
 
   window.addEventListener("resize", resize, { passive: true })
-  window.addEventListener("pointermove", onPointerMove, { passive: true })
   window.addEventListener("pointerdown", onPointerDown, { passive: true })
 
   resize()
