@@ -128,8 +128,6 @@ export function mountBackdrop(root: HTMLElement) {
   let frame = 0
   let enabled = !reduced.matches && localStorage.getItem(storageKey) !== "off"
 
-  const pulses: { x: number; y: number; age: number; color: string }[] = []
-
   // Sabit deterministik nokta kümeleri (yeniden boyutlandırmada güncellenir)
   let nodes: { x: number; y: number; vx: number; vy: number; r: number; color: string; phase: number }[] = []
 
@@ -420,19 +418,6 @@ export function mountBackdrop(root: HTMLElement) {
     }
   }
 
-  function drawPulses(dt: number) {
-    for (let i = pulses.length - 1; i >= 0; i--) {
-      const p = pulses[i]
-      p.age += dt
-      if (p.age > 1.35) {
-        pulses.splice(i, 1)
-        continue
-      }
-      const k = p.age / 1.35
-      drawRing(p.x, p.y, 12 + k * 140, p.color, (1 - k) * 0.24, 1.2)
-    }
-  }
-
   function render(now: number) {
     if (!enabled) return
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016
@@ -458,7 +443,6 @@ export function mountBackdrop(root: HTMLElement) {
     else if (name === "gallery") drawGallery()
     else drawNotFound()
 
-    drawPulses(dt)
     frame = requestAnimationFrame(render)
   }
 
@@ -480,16 +464,6 @@ export function mountBackdrop(root: HTMLElement) {
     syncButton()
   }
 
-  function onPointerDown(e: PointerEvent) {
-    if (!enabled) return
-    pulses.push({
-      x: e.clientX,
-      y: e.clientY,
-      age: 0,
-      color: clearColors[pulses.length % clearColors.length],
-    })
-  }
-
   button.addEventListener("click", () => {
     enabled = !enabled
     localStorage.setItem(storageKey, enabled ? "on" : "off")
@@ -504,7 +478,6 @@ export function mountBackdrop(root: HTMLElement) {
   })
 
   window.addEventListener("resize", resize, { passive: true })
-  window.addEventListener("pointerdown", onPointerDown, { passive: true })
 
   resize()
   start()
