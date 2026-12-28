@@ -10,7 +10,7 @@ import CardContent from "@/components/ui/CardContent.astro"
 import CardDescription from "@/components/ui/CardDescription.astro"
 import Button from "@/components/ui/Button.astro"
 import { content } from "@/lib/content"
-import { aiBookletPath, aiFrameworkUrl } from "@/lib/site"
+import { aiBookletPath, aiBookletTrPath, aiFrameworkUrl } from "@/lib/site"
 
 const t = content.guide
 
@@ -134,6 +134,9 @@ const conceptSketches: SketchName[] = ["literacy", "critical", "reliability", "b
             </Button>
             <Button href={aiBookletPath} target="_blank" rel="noopener" variant="outline" size="lg">
               {t.aiBooklet}
+            </Button>
+            <Button href={aiBookletTrPath} target="_blank" rel="noopener" variant="outline" size="lg" lang="tr">
+              {t.aiBookletTr}
             </Button>
           </div>
         </div>

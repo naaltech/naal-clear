@@ -7,6 +7,8 @@ export const aiFrameworkUrl = "https://www.unesco.org/en/articles/ai-competency-
 
 export const aiBookletPath = "/files/ai-competency-framework-booklet.pdf"
 
+export const aiBookletTrPath = "/files/yapay-zeka-yetkinlik-cercevesi-kitapcik.pdf"
+
 export interface SocialLink {
   type: "instagram" | "facebook" | "x"
   url: string
