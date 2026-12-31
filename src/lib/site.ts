@@ -87,6 +87,7 @@ export const partners: Partner[] = [
 export const routes = {
   home: "/",
   project: "/project/",
+  mobilities: "/mobilities/",
   guide: "/guide/",
   quiz: "/games/clear-or-not/",
   gallery: "/gallery/",
@@ -95,6 +96,7 @@ export const routes = {
 export const navigation = [
   { name: "Home", href: routes.home },
   { name: "Project", href: routes.project },
+  { name: "Mobilities", href: routes.mobilities },
   { name: "Media Guide", href: routes.guide },
   { name: "Quiz", href: routes.quiz },
   { name: "Gallery", href: routes.gallery },

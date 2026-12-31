@@ -381,6 +381,23 @@ export const content = {
       },
     ],
   },
+  mobilities: {
+    title: "Mobilities",
+    description: "Videos and highlights from the mobilities of the C.L.E.A.R. Erasmus+ project.",
+    lead: "The project includes four mobilities. Follow each visit here.",
+    items: [
+      {
+        id: "finland",
+        title: "The First Mobility – Finland",
+        date: "November 2026",
+        place: "Jussinpekan koulu, Sievi",
+        text: "Our first mobility took us to our partner school in Finland. The video shows the project meetings, a tour of the classrooms and workshops, the snowy landscapes around Sievi and a visit to Helsinki.",
+        video: "/videos/mobility-1-finland.mp4",
+        poster: "/images/mobility-1-finland.webp",
+        videoLabel: "Video of the first C.L.E.A.R. mobility in Finland, November 2026",
+      },
+    ],
+  },
   gallery: {
     title: "Gallery",
     description: "Photos and visuals from the C.L.E.A.R. Erasmus+ project.",

@@ -1,0 +1,38 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import { content } from "@/lib/content"
+
+const t = content.mobilities
+---
+
+<Layout title={t.title} description={t.description} scene="project">
+  <section class="py-20 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">{t.title}</h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">{t.lead}</p>
+    </div>
+  </section>
+
+  {t.items.map((item) => (
+    <section id={item.id} class="py-16 bg-white/85 border-t border-gray-100 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{item.title}</h2>
+        <p class="text-sm font-medium text-primary mb-4">{item.date} · {item.place}</p>
+        <p class="text-gray-600 max-w-3xl mb-8">{item.text}</p>
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster={item.poster}
+          width={1280}
+          height={720}
+          aria-label={item.videoLabel}
+          class="aspect-video h-auto w-full rounded-xl border bg-black shadow-sm"
+        >
+          <source src={item.video} type="video/mp4" />
+          <a href={item.video}>{item.videoLabel}</a>
+        </video>
+      </div>
+    </section>
+  ))}
+</Layout>
